@@ -1,0 +1,33 @@
+import React, { useEffect, useState } from 'react'
+import './Navbar.css'
+import logo from '../../assets/logo.png'
+import { Link } from 'react-router-dom'
+
+const Navbar = () => {
+
+const[sticky, setSticky] =useState(false);
+
+useEffect(()=>{
+  window.addEventListener('scroll',()=>{
+    window.scrollY >600 ? setSticky(true) : setSticky(false);
+  })
+},[])
+
+  return (
+    <nav className={`npm run dev
+     ${sticky? 'dark-nav' :''} `} >
+      <img src={logo} alt="" className='logo'/>
+      <ul>
+        <li><Link to="/">Home</Link></li>
+        <li>Program</li>
+        <li>About us</li>
+        <li>Campus</li>
+        <li>Testimonials</li>
+        <li><button className='btn'>Contact us</button></li>
+        <li><Link to="/login"><button className='btn'>Login</button></Link></li>
+      </ul>
+    </nav>
+  )
+}
+
+export default Navbar
